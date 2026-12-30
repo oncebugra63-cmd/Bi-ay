@@ -19,8 +19,6 @@
     background-color: #1b1410;
     color: #f5efe6;
     touch-action: manipulation;
-    overscroll-behavior: none;
-    -webkit-tap-highlight-color: transparent;
   }
 
   button {
@@ -28,23 +26,10 @@
   }
 }
 
+/* Smooth focus visibility */
 button:focus-visible {
   outline: 2px solid #e09f3e;
   outline-offset: 2px;
-}
-
-/* Portrait / Landscape notch safe-area utility spacing */
-.safe-top {
-  top: max(0.75rem, env(safe-area-inset-top));
-}
-.safe-bottom {
-  bottom: max(0.75rem, env(safe-area-inset-bottom));
-}
-.safe-left {
-  left: max(0.75rem, env(safe-area-inset-left));
-}
-.safe-right {
-  right: max(0.75rem, env(safe-area-inset-right));
 }
 
 @media (prefers-reduced-motion: reduce) {

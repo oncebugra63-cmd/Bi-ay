@@ -15,8 +15,6 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { OfflineIndicator } from './components/OfflineIndicator';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import {
   getCupLiquidMetrics,
   getUpgradeCost,
@@ -108,8 +106,6 @@ export default function App() {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#1b1410] text-[#f5efe6]">
-      <OfflineIndicator />
-
       {/* Dedicated WebGL Mount Container (never unmounted on HUD updates) */}
       <div
         ref={mountRef}
@@ -119,13 +115,7 @@ export default function App() {
 
       {/* Title Screen Overlay — Open Viewport, Zero Clutter */}
       {hud?.phase === 'title' && (
-        <div
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between px-6"
-          style={{
-            paddingTop: 'max(2.25rem, env(safe-area-inset-top))',
-            paddingBottom: 'max(2.25rem, env(safe-area-inset-bottom))',
-          }}
-        >
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between py-10 px-6">
           <div className="text-center">
             <h1
               className="text-5xl sm:text-6xl font-bold tracking-tight text-[#fbf3e4] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
@@ -139,15 +129,12 @@ export default function App() {
           </div>
 
           <div className="pointer-events-auto flex flex-col items-center gap-3">
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                onClick={() => engineRef.current?.startDay()}
-                className="px-8 py-3.5 rounded-xl bg-[#a92c21] hover:bg-[#be3528] active:scale-[0.98] text-[#fff8ee] text-base font-semibold tracking-wide shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-[#e0a458]/40 transition-all cursor-pointer whitespace-nowrap"
-              >
-                {hud.totalServed > 0 ? `Gün ${hud.day} · Dükkanı Aç` : 'Dükkanı Aç'}
-              </button>
-              <PWAInstallButton variant="hero" />
-            </div>
+            <button
+              onClick={() => engineRef.current?.startDay()}
+              className="px-8 py-3.5 rounded-xl bg-[#a92c21] hover:bg-[#be3528] active:scale-[0.98] text-[#fff8ee] text-base font-semibold tracking-wide shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-[#e0a458]/40 transition-all cursor-pointer whitespace-nowrap"
+            >
+              {hud.totalServed > 0 ? `Gün ${hud.day} · Dükkanı Aç` : 'Dükkanı Aç'}
+            </button>
             {hud.totalServed > 0 && (
               <div className="text-xs text-[#f0e3cf]/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)] tabular-nums">
                 Kasa {hud.money} ₺ · En iyi gün {hud.bestDayRevenue} ₺ · Toplam {hud.totalServed} çay
@@ -159,7 +146,7 @@ export default function App() {
 
       {/* Playing HUD — Top Left Minimal Wordmark & Unboxed Stats */}
       {hud && hud.phase !== 'title' && (
-        <header className="pointer-events-none absolute safe-top safe-left z-20 flex flex-col gap-1 max-w-[calc(100vw-1rem)]">
+        <header className="pointer-events-none absolute top-4 left-4 z-20 flex flex-col gap-1">
           <div className="pointer-events-auto flex items-center gap-3 bg-[#1a130e]/85 border border-white/12 rounded-xl px-4 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.35)]">
             <span
               className="text-lg font-bold tracking-tight text-[#f6e4c4] whitespace-nowrap"
@@ -206,9 +193,9 @@ export default function App() {
         </header>
       )}
 
-      {/* Playing HUD — Active Customer Order Card (Top Right on landscape, compact below header on narrow portrait) */}
+      {/* Playing HUD — Active Customer Order Card (Top Right, compact & clean) */}
       {hud && hud.phase === 'playing' && order && orderSpec && (
-        <aside className="pointer-events-none absolute z-20 safe-right top-[5.25rem] sm:top-4 w-[198px] sm:w-[258px] bg-[#1a130e]/88 border border-white/14 rounded-xl p-3 sm:p-3.5 shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
+        <aside className="pointer-events-none absolute top-4 right-4 z-20 w-[236px] sm:w-[258px] bg-[#1a130e]/88 border border-white/14 rounded-xl p-3.5 shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-sm font-semibold text-[#f8ecd8] truncate">
               {order.name}
@@ -303,7 +290,7 @@ export default function App() {
 
       {/* Collapsible Unified Bottom Control Dock */}
       {hud && hud.phase === 'playing' && cupMetrics && (
-        <div className="fixed safe-bottom left-1/2 -translate-x-1/2 z-20 w-[min(920px,96vw)] flex flex-col items-center">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[min(920px,95vw)] flex flex-col items-center">
           {/* Collapse / Expand toggle tab */}
           <button
             onClick={() => setDockOpen((v) => !v)}
@@ -408,8 +395,6 @@ export default function App() {
                     <ShoppingBag className="w-3 h-3" />
                     Geliştir
                   </button>
-
-                  <PWAInstallButton variant="compact" />
 
                   <button
                     onClick={() => engineRef.current?.togglePause()}

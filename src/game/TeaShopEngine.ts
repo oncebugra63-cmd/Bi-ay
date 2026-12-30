@@ -236,9 +236,7 @@ export class TeaShopEngine {
     this.fog = new THREE.FogExp2('#d8cbb8', 0.032);
     this.scene.fog = this.fog;
 
-    const initAspect = width / height;
-    const initFov = this.computeResponsiveFov(initAspect);
-    this.camera = new THREE.PerspectiveCamera(initFov, initAspect, 0.1, 80);
+    this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
     this.camera.position.copy(CAMERA_PRESETS.counter.pos);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -1195,19 +1193,11 @@ export class TeaShopEngine {
 
   // ---- Input & Raycasting ----
 
-  private computeResponsiveFov(aspect: number): number {
-    if (aspect >= 1.15) return 42;
-    const t = THREE.MathUtils.clamp((1.15 - aspect) / (1.15 - 0.48), 0, 1);
-    return THREE.MathUtils.lerp(42, 68, t);
-  }
-
   private onResize() {
     if (this.disposed) return;
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
-    const aspect = width / height;
-    this.camera.aspect = aspect;
-    this.camera.fov = this.computeResponsiveFov(aspect);
+    this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
   }
