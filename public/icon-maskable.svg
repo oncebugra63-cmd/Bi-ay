@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="mbg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#3c2619" />
+      <stop offset="70%" stop-color="#221712" />
+      <stop offset="100%" stop-color="#17100c" />
+    </radialGradient>
+    <linearGradient id="mtea" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d24f25" />
+      <stop offset="48%" stop-color="#9e2017" />
+      <stop offset="100%" stop-color="#580e0a" />
+    </linearGradient>
+    <linearGradient id="mglass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#ffe7c2" stop-opacity="0.26" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed solid safe background for Android maskable cropping -->
+  <rect width="512" height="512" fill="url(#mbg)" />
+
+  <!-- Centered artwork inside 68% safe zone (~80px padding each side) -->
+  <g transform="translate(256, 256) scale(0.68) translate(-256, -244)">
+    <g fill="none" stroke="#f6dfc0" stroke-linecap="round" stroke-opacity="0.82">
+      <path d="M214 148 C196 122, 232 96, 212 68" stroke-width="12" />
+      <path d="M256 138 C276 106, 236 82, 258 54" stroke-width="13" />
+      <path d="M298 148 C316 120, 282 98, 300 72" stroke-width="11" />
+    </g>
+
+    <ellipse cx="256" cy="390" rx="134" ry="28" fill="#fbf5ea" stroke="#b42322" stroke-width="12" />
+    <ellipse cx="256" cy="388" rx="94" ry="18" fill="none" stroke="#d49e46" stroke-width="4" />
+
+    <path d="M312 378 L374 360" stroke="#e4e7ec" stroke-width="12" stroke-linecap="round" />
+    <ellipse cx="380" cy="358" rx="15" ry="8" transform="rotate(-15 380 358)" fill="#f2f4f7" />
+
+    <path
+      d="M196 196
+         C200 218, 211 238, 211 258
+         C211 282, 184 304, 188 338
+         C191 364, 214 382, 256 382
+         C298 382, 321 364, 324 338
+         C328 304, 301 282, 301 258
+         C301 238, 312 218, 316 196 Z"
+      fill="url(#mtea)"
+    />
+    <ellipse cx="256" cy="196" rx="60" ry="10" fill="#e06732" fill-opacity="0.92" />
+
+    <path
+      d="M190 170
+         C196 206, 209 234, 209 258
+         C209 282, 182 304, 186 340
+         C189 368, 214 386, 256 386
+         C298 386, 323 368, 326 340
+         C330 304, 303 282, 303 258
+         C303 234, 316 206, 322 170 Z"
+      fill="url(#mglass)"
+      stroke="#f7f2e8"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+    <ellipse cx="256" cy="170" rx="66" ry="12" fill="none" stroke="#fff8ec" stroke-width="8" />
+    <path
+      d="M214 208 C220 232, 224 248, 222 268 C220 292, 202 316, 206 344"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-opacity="0.5"
+    />
+  </g>
+</svg>

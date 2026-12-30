@@ -1,0 +1,6 @@
+{
+  "name": "Bi Çay",
+  "description": "Kendi 3D çay ocağını işlet, bakır semaver ve çaydanlıktan tavşan kanı çay demleyip müşterilere servis et.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
